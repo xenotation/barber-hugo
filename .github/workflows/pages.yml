@@ -1,0 +1,52 @@
+name: Publish Barber Hugo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare source and verified images in the build directory
+        run: |
+          echo '9dd4dd1326b6948f92ebff9ce04e1af5daa4f0b6ade3ec216b3d3efa3397d946  site-import.zip' | sha256sum -c -
+          unzip -q site-import.zip
+          python3 - <<'PY'
+          import json, hashlib, subprocess, concurrent.futures, pathlib, urllib.parse
+          def copy_image(row):
+              rev, path, digest = row
+              dest = pathlib.Path('assets') / path
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              url = 'https://raw.githubusercontent.com/xenotation/newdegen/'+rev+'/'+urllib.parse.quote(path)
+              subprocess.run(['curl','-fsSL','--retry','4',url,'-o',str(dest)],check=True)
+              assert hashlib.sha256(dest.read_bytes()).hexdigest()==digest, path
+          with concurrent.futures.ThreadPoolExecutor(5) as pool:
+              list(pool.map(copy_image,json.load(open('images.json'))))
+          PY
+      - name: Build and verify
+        env:
+          HUGO_PARAMS_PRIMARYORIGIN: https://blog.newdegeneration.xyz/
+          HUGO_PARAMS_INDEXABLE: "false"
+        run: |
+          curl -fsSL --retry 3 -o hugo.tar.gz https://github.com/gohugoio/hugo/releases/download/v0.128.2/hugo_extended_0.128.2_linux-amd64.tar.gz
+          echo "a83253c155d76c197f1bee375662e3a2bc8c2335d2ffdfa7ec43e59c38c412c5  hugo.tar.gz" | sha256sum -c -
+          tar -xzf hugo.tar.gz hugo
+          python3 scripts/build.py --hugo "$PWD/hugo" --base-url https://xenotation.github.io/barber-hugo/
+          python3 scripts/check.py --base-url https://xenotation.github.io/barber-hugo/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
