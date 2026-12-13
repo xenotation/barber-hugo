@@ -26,7 +26,7 @@ footnoteTitle: Крайни записки
 
 ![Латентно Пространство](latent_space_02.png)
 
-## Латентно пространство (теоретико-фиктивен доклад){{< sidenote >}}Саркон-зип устройството е в кофата за боклук в дясно от входа, трябва да счупиш бутилка от бира ████████, за да го изкараш. Късмет. Бурбаки{{< /sidenote >}}
+## Латентно пространство (теоретико-фиктивен доклад){{< sidenote >}}Саркон-зип устройството е в кофата за боклук в дясно от входа, трябва да счупиш бутилка от бира ████████, за да го изкараш. Късмет. Бурбаки{{< /sidenote >}} {#латентно-пространство-теоретико-фиктивен-доклад}
 
 Годината е 1919. Виктор Тауск, ранен член на Виенския психоаналитичен кръг, ученик и протеже на Фройд, се самоубива. Това се случва малко след като Хелен Дойч отказва да третира Тауск по желание на самият Фройд[^2], в резултат от известен период на трудни отношения между Тауск, Фройд и Лу Андреас - Саломе. Тауск приключва живота си на четиридесетгодишна възраст, като увива чаршаф около врата си, прострелва се в дясното слепоочие и се обесва, докато пада. В прощалното си писмо, адресирано към Фройд, той пише:
 
@@ -45,7 +45,7 @@ footnoteTitle: Крайни записки
 
 Тауск взаимства термина от устройство изобретено през 1706 г. от Франсис Хоксби, ученик на Исак Нютон. Изобретението на Хоксби представлява въртящ се стъклен глобус, генериращ зелено-неонови светлини и светкавици при докосване, които той нарича „светлините на живота"[^7]
 
-## а-органичен преврат от извънземен инсайдър{{< sidenote >}}(1) The opening credits of (Carpenter's) “In the Mouth of Madness'' - torrents of pulp horror novels flowing from the presses to sicken the world - captures an essential hyperstitional nexus, an archaic abomination re-animated through technocapitalist mass-production and marketing (discuss). (2) When D&G describe capitalism as “The Thing” (Carpenter again) they are precisely delineating its mechanism (anorganic take-over by an alien insider). Capital/Hyperstition, Авторът е неидентифициран, възможни запоздряни са Ланд или Негарестани, Hyperstition blog, July 25, 2004.{{< /sidenote >}}
+## а-органичен преврат от извънземен инсайдър{{< sidenote >}}(1) The opening credits of (Carpenter's) “In the Mouth of Madness'' - torrents of pulp horror novels flowing from the presses to sicken the world - captures an essential hyperstitional nexus, an archaic abomination re-animated through technocapitalist mass-production and marketing (discuss). (2) When D&G describe capitalism as “The Thing” (Carpenter again) they are precisely delineating its mechanism (anorganic take-over by an alien insider). Capital/Hyperstition, Авторът е неидентифициран, възможни запоздряни са Ланд или Негарестани, Hyperstition blog, July 25, 2004.{{< /sidenote >}} {#а-органичен-преврат-от-извънземен-инсайдър}
 
 ![Никола Стоянов фотография](latent_space_09.png)
 
