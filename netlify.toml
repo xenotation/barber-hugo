@@ -1,0 +1,9 @@
+[build]
+  command = "python3 prepare.py && python3 scripts/netlify.py"
+  publish = "dist"
+
+[build.environment]
+  HUGO_VERSION = "0.128.2"
+
+[build.processing.html]
+  pretty_urls = false
