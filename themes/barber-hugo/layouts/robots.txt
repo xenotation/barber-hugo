@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+{{ if site.Params.indexable -}}
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{- end }}

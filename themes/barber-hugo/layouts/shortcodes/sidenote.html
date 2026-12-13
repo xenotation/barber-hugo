@@ -1,0 +1,6 @@
+{{- $notes := .Page.Store.Get "barber-sidenotes" | default slice -}}
+{{- $number := add (len $notes) 1 -}}
+{{- $body := .Page.RenderString (dict "display" "inline") (trim .Inner " \n\t\r") -}}
+{{- .Page.Store.Set "barber-sidenotes" ($notes | append (dict "number" $number "body" $body)) -}}
+<span class="sidenote-marker" id="sidenote-ref-{{ $number }}" tabindex="-1"><a class="note-ref note-ref-wide" href="#sidenote-{{ $number }}" aria-label="Странична бележка {{ $number }}"><sup>{{ $number }}</sup></a><a class="note-ref note-ref-end" role="doc-noteref" href="#sidenote-end-{{ $number }}" aria-label="Бележка към текста {{ $number }}"><sup>{{ $number }}</sup></a></span><span class="sidenote" id="sidenote-{{ $number }}" role="note" tabindex="-1"><span class="sidenote-number" aria-hidden="true">{{ $number }}.</span> {{ $body }}</span>
+{{- /**/ -}}

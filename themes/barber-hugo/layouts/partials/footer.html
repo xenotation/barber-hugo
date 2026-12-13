@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="container">
+    {{ with site.Taxonomies.tags.Alphabetical }}
+      <nav class="topics" aria-label="Теми">
+        <h2>Теми</h2>
+        <ul>
+          {{ range . }}
+            <li><a href="{{ (partial "page-urls.html" .Page).link }}">{{ .Page.Title }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+    {{ end }}
+    <div class="footer-links">
+      <small>© {{ site.Title }} · <a rel="author" href="{{ site.Params.author.url }}">Никола Стоянов</a></small>
+      <ul>
+        <li><a href="{{ "terms/" | relURL }}">Регистър на понятията</a></li>
+        {{ with site.Params.portfolio }}<li><a href="{{ . }}">Портфолио</a></li>{{ end }}
+        {{ with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">RSS</a></li>{{ end }}
+        {{ if partial "newsletter-enabled.html" . }}<li><button class="text-button" type="button" aria-haspopup="dialog" aria-controls="newsletter" data-newsletter-open hidden>Бюлетин</button></li>{{ end }}
+      </ul>
+    </div>
+  </div>
+</footer>

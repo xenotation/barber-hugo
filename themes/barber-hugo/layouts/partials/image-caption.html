@@ -1,0 +1,6 @@
+{{- if or .caption .credit }}
+<figcaption>
+  {{- .caption -}}
+  {{- with .credit }}{{ if $.caption }} · {{ end }}{{ . }}{{ end -}}
+</figcaption>
+{{- end -}}

@@ -1,0 +1,22 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <link>{{ site.Home.Permalink }}</link>
+    <description>{{ site.Params.description }}</description>
+    <language>{{ .Language.LanguageCode }}</language>
+    {{ with .OutputFormats.Get "rss" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />{{ end }}
+    {{ range partial "chronological.html" (where .Site.RegularPages "Section" "posts") }}
+    {{ $url := (partial "page-urls.html" .).canonical }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ $url }}</link>
+      <guid isPermaLink="true">{{ $url }}</guid>
+      {{ if not .Date.IsZero }}<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>{{ end }}
+      {{ with (partial "credits.html" .).byline }}<dc:creator>{{ . }}</dc:creator>{{ end }}
+      <description>{{ or .Description .Summary | plainify | transform.XMLEscape | safeHTML }}</description>
+      {{ range .GetTerms "tags" }}<category>{{ .Title }}</category>{{ end }}
+    </item>
+    {{ end }}
+  </channel>
+</rss>

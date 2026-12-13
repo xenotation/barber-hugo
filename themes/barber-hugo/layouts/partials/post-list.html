@@ -1,0 +1,22 @@
+<div class="post-list">
+  {{ range $index, $post := .Pages }}
+    {{ $urls := partial "page-urls.html" $post }}
+    <article class="post-card">
+      <a class="post-card-link" href="{{ $urls.link }}">
+        {{ with partial "cover-image.html" $post }}
+          {{ partial "image.html" (dict "image" . "sizes" "(min-width: 82rem) 392px, (min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw" "priority" (eq $index 0) "class" "card-image") }}
+        {{ end }}
+        <h2>{{ $post.Title }}</h2>
+        {{ with partial "credits.html" $post }}<p class="card-byline">{{ .byline }}</p>{{ end }}
+        {{ with or $post.Params.excerpt $post.Description }}<p class="card-excerpt">{{ . }}</p>{{ end }}
+      </a>
+    </article>
+  {{ end }}
+</div>
+{{ if gt .TotalPages 1 }}
+  <nav class="pagination" aria-label="Страници">
+    {{ with .Prev }}<a href="{{ .URL }}" rel="prev">← По-нови</a>{{ end }}
+    <span aria-current="page">{{ .PageNumber }} / {{ .TotalPages }}</span>
+    {{ with .Next }}<a href="{{ .URL }}" rel="next">По-стари →</a>{{ end }}
+  </nav>
+{{ end }}

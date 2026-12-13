@@ -1,0 +1,10 @@
+/dist/
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/.openai/local/
+__pycache__/
+/newsletter/send.html
+
+/assets/assets/images/
+/content/terms.md

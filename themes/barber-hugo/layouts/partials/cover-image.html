@@ -1,0 +1,10 @@
+{{- $cover := false -}}
+{{- with .Params.cover -}}
+  {{- if not (isset . "alt") -}}
+    {{- warnf "%s needs alt text in cover.alt" $.Path -}}
+  {{- end -}}
+  {{- if .src -}}
+    {{- $cover = partial "image-data.html" (dict "page" $ "spec" . "resize" true) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $cover -}}

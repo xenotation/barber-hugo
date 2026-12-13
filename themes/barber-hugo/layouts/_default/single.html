@@ -1,0 +1,38 @@
+{{ define "main" }}
+  {{ $credits := partial "credits.html" . }}
+  <article class="post">
+    <header class="post-heading">
+      <h1>{{ .Title }}</h1>
+      {{ with $credits }}
+        <p class="post-byline">
+          {{ range $i, $author := .authors }}{{ if $i }} · {{ end }}{{ if $author.url }}<a href="{{ $author.url }}">{{ $author.name }}</a>{{ else }}{{ $author.name }}{{ end }}{{ end }}
+        </p>
+        {{ with .translator }}
+          <p class="translator">Превод от {{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</p>
+        {{ end }}
+      {{ end }}
+      {{ if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format "2 January 2006" .Date }}</time>
+      {{ end }}
+    </header>
+    {{ with partial "cover-image.html" . }}
+      <figure class="post-cover container">
+        {{ partial "image.html" (dict "image" . "sizes" "(min-width: 82rem) 1240px, 94vw" "priority" true "class" "hero-image") }}
+        {{ partial "image-caption.html" . }}
+      </figure>
+    {{ end }}
+    <div class="post-copy">
+      <div class="reading-flow">
+        {{ partial "reading.html" . }}
+        {{ with .Params.translation }}
+          {{ if .url }}<p class="original-source"><a href="{{ .url }}"{{ with .language }} hreflang="{{ . }}"{{ end }}>Оригинал{{ with .title }} · {{ . }}{{ end }}</a></p>{{ end }}
+        {{ end }}
+        {{ with .GetTerms "tags" }}
+          <nav class="post-tags" aria-label="Теми на текста">
+            {{ range . }}<a href="{{ (partial "page-urls.html" .).link }}" rel="tag">{{ .Title }}</a>{{ end }}
+          </nav>
+        {{ end }}
+      </div>
+    </div>
+  </article>
+{{ end }}

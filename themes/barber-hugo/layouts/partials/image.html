@@ -1,0 +1,7 @@
+{{- $img := .image -}}
+<img src="{{ $img.src }}" alt="{{ $img.alt | default "" }}"
+  {{- with .class }} class="{{ . }}"{{ end }}
+  {{- with $img.width }} width="{{ . }}"{{ end }}
+  {{- with $img.height }} height="{{ . }}"{{ end }}
+  {{- if $img.srcset }} srcset="{{ $img.srcset }}" sizes="{{ .sizes }}"{{ end }}
+  {{- if .priority }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>

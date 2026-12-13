@@ -1,0 +1,63 @@
+baseURL = "https://blog.newdegeneration.xyz/"
+title = "НОВА ДЕГЕНЕРАЦИЯ"
+theme = "barber-hugo"
+languageCode = "bg-BG"
+defaultContentLanguage = "bg"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "section"]
+paginate = 12
+paginatePath = "page"
+
+[taxonomies]
+tag = "tags"
+
+[permalinks.page]
+posts = "/:slug/"
+
+[permalinks.term]
+tags = "/tag/:slug/"
+
+[outputs]
+home = ["HTML", "RSS"]
+term = ["HTML"]
+page = ["HTML"]
+
+[outputFormats.RSS]
+baseName = "feed"
+
+[markup.goldmark.extensions]
+footnote = true
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[params]
+seoTitle = "Блог за Окултура | НОВА ДЕГЕНЕРАЦИЯ"
+description = "„Нова дегенерация“ е блог на Никола Стоянов (Nikola Stoyanov) за изкуство, философия и окултура. Авторски текстове и преводи на български."
+indexable = false
+primaryOrigin = ""
+portfolio = "https://newdegeneration.xyz/bg/"
+favicon = "/assets/images/favicon.ico"
+
+[params.author]
+name = "Никола Стоянов"
+alternateName = ["Nikola Stoyanov", "Nikola Vladislavov Stoyanov", "Никола Владиславов Стоянов"]
+sameAs = ["https://www.wikidata.org/wiki/Q124417026", "https://newdegeneration.xyz/"]
+jobTitle = ["Художник", "Философ", "Преводач"]
+url = "https://newdegeneration.xyz/bg/bio/"
+id = "https://newdegeneration.xyz/#person"
+type = "Person"
+
+[params.socialImage]
+src = "/assets/images/seo.png"
+alt = "Изображение на Нова дегенерация"
+
+[params.newsletter]
+enabled = true
+netlify = false
+mailbox = "av0id.biz@gmail.com"
+action = ""
+emailField = "email"
+
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false

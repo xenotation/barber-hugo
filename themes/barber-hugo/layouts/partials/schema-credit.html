@@ -1,0 +1,7 @@
+{{- $entity := dict "@type" (or .type "Person") "name" .name -}}
+{{- with .id -}}{{- $entity = merge $entity (dict "@id" .) -}}{{- end -}}
+{{- with .url -}}{{- $entity = merge $entity (dict "url" .) -}}{{- end -}}
+{{- with .alternatename -}}{{- $entity = merge $entity (dict "alternateName" .) -}}{{- end -}}
+{{- with .sameas -}}{{- $entity = merge $entity (dict "sameAs" .) -}}{{- end -}}
+{{- with .jobtitle -}}{{- $entity = merge $entity (dict "jobTitle" .) -}}{{- end -}}
+{{- return $entity -}}

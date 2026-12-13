@@ -1,0 +1,2 @@
+{{- /* Preserve the archive's tie-break order for posts with equal dates. */ -}}
+{{- return (sort (sort . "File.Path" "desc") "Date" "desc") -}}

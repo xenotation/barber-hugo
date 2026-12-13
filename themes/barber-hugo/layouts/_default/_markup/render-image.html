@@ -1,0 +1,12 @@
+{{- $src := .Destination | replaceRE "#(initial|inset)$" "" | replaceRE "%20" " " -}}
+{{- $image := partial "image-data.html" (dict "page" .Page "spec" (dict "src" $src "alt" .PlainText "caption" .Title) "resize" true) -}}
+{{- $urls := .Page.Store.Get "barber-body-images" | default slice -}}
+{{- .Page.Store.Set "barber-body-images" ($urls | append $image.absolute | uniq) -}}
+{{- $args := dict "image" $image "sizes" "(min-width: 64rem) 672px, 92vw" -}}
+{{- if ne $src (replace .Destination "%20" " ") -}}
+  {{- partial "image.html" (dict "image" $image "class" (cond (hasSuffix .Destination "#initial") "initial-image" "inset-image") "sizes" "150px") -}}
+{{- else if .IsBlock -}}
+  <figure class="body-image">{{ partial "image.html" $args }}{{ partial "image-caption.html" $image }}</figure>
+{{- else -}}
+  {{- partial "image.html" $args -}}
+{{- end -}}

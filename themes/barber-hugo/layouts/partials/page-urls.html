@@ -1,0 +1,9 @@
+{{- $canonical := .Permalink -}}
+{{- $link := .RelPermalink -}}
+{{- if and (eq .Kind "page") (eq .Section "posts") (not .Params.keephtmlextension) -}}
+  {{- $canonical = strings.TrimSuffix ".html" $canonical -}}
+  {{- if not hugo.IsServer -}}
+    {{- $link = strings.TrimSuffix ".html" $link -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "canonical" (partial "preferred-url.html" $canonical) "link" $link) -}}

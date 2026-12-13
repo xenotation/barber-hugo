@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <div class="container">
+    <header class="archive-heading">
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}
+        <div class="reading-flow">{{ partial "reading.html" $ }}</div>
+      {{ else }}
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      {{ end }}
+    </header>
+    {{ partial "post-list.html" .Paginator }}
+  </div>
+{{ end }}

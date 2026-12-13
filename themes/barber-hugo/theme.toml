@@ -1,0 +1,5 @@
+name = "Barber Hugo"
+license = "MIT"
+licenselink = "https://github.com/samesies/barber-jekyll/blob/master/LICENSE"
+description = "An image-led Hugo blog theme with topic archives and Tufte sidenotes."
+min_version = "0.128.2"

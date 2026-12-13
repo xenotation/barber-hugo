@@ -1,0 +1,20 @@
+{{- $body := .Content -}}
+{{- $pattern := "(?s)<div class=\"footnotes\"[^>]*>.*?</div>[[:space:]]*$" -}}
+{{- $footnotes := findRE $pattern $body 1 -}}
+{{- replaceRE $pattern "" $body | safeHTML -}}
+{{- with .Store.Get "barber-sidenotes" }}
+  <section class="sidenote-endnotes" aria-labelledby="endnotes-heading">
+    <h2 id="endnotes-heading">Бележки към текста</h2>
+    <ol>
+      {{ range . }}
+        <li id="sidenote-end-{{ .number }}" tabindex="-1">{{ .body }} <a class="note-back" href="#sidenote-ref-{{ .number }}" aria-label="Назад към бележка {{ .number }}">↩︎</a></li>
+      {{ end }}
+    </ol>
+  </section>
+{{- end }}
+{{- with $footnotes }}
+  <section class="footnote-section" aria-labelledby="footnotes-heading">
+    <h2 id="footnotes-heading">{{ or $.Params.footnotetitle "Бележки под линия" }}</h2>
+    {{ index . 0 | safeHTML }}
+  </section>
+{{- end }}

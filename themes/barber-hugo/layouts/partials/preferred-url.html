@@ -1,0 +1,6 @@
+{{- /* A second host should keep pointing to the existing publication. */ -}}
+{{- $url := . -}}
+{{- with site.Params.primaryorigin -}}
+  {{- $url = replace $url site.Home.Permalink . 1 -}}
+{{- end -}}
+{{- return $url -}}

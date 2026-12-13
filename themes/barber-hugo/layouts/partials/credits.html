@@ -1,0 +1,16 @@
+{{- $authors := .Params.authors -}}
+{{- with .Params.translation -}}
+  {{- if not $authors -}}{{- $authors = .authors -}}{{- end -}}
+{{- end -}}
+{{- if and (not $authors) (not .Params.translation) site.Params.author -}}
+  {{- $authors = slice site.Params.author -}}
+{{- end -}}
+{{- $names := slice -}}
+{{- range $authors -}}
+  {{- $names = $names | append .name -}}
+{{- end -}}
+{{- $translator := false -}}
+{{- with .Params.translation -}}
+  {{- $translator = or .translator site.Params.author -}}
+{{- end -}}
+{{- return (dict "authors" $authors "translator" $translator "byline" (delimit $names " · ")) -}}

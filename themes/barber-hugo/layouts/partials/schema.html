@@ -1,0 +1,67 @@
+{{- $page := .page -}}
+{{- $base := partial "preferred-url.html" site.Home.Permalink -}}
+{{- $siteID := printf "%s#website" $base -}}
+{{- $blogID := printf "%s#blog" $base -}}
+{{- $context := dict "@context" "https://schema.org" -}}
+{{- $publisher := partial "schema-credit.html" site.Params.author -}}
+{{- $schema := dict "url" .canonical "inLanguage" .language -}}
+{{- with .description -}}{{- $schema = merge $schema (dict "description" .) -}}{{- end -}}
+{{- if eq $page.Type "glossary" -}}
+  {{- $terms := slice -}}
+  {{- range $page.Params.entries -}}
+    {{- $termURL := printf "%s#%s" $.canonical .id -}}
+    {{- $terms = $terms | append (dict "@type" "DefinedTerm" "@id" $termURL "url" $termURL "name" .name "description" .definition "inDefinedTermSet" (dict "@id" $.canonical)) -}}
+  {{- end -}}
+  {{- $schema = merge $schema (dict "@type" "DefinedTermSet" "@id" .canonical "name" $page.Title "publisher" $publisher "hasDefinedTerm" $terms "isPartOf" (dict "@id" $siteID)) -}}
+{{- else if $page.IsPage -}}
+  {{- $schema = merge $schema (dict "@type" "BlogPosting" "@id" (printf "%s#post" .canonical) "headline" $page.Title "mainEntityOfPage" (dict "@type" "WebPage" "@id" .canonical) "isPartOf" (dict "@id" $blogID) "publisher" $publisher) -}}
+  {{- $credits := partial "credits.html" $page -}}
+  {{- $authors := slice -}}
+  {{- range $credits.authors -}}{{- $authors = $authors | append (partial "schema-credit.html" .) -}}{{- end -}}
+  {{- with $authors -}}{{- $schema = merge $schema (dict "author" .) -}}{{- end -}}
+  {{- with $credits.translator -}}{{- $schema = merge $schema (dict "translator" (partial "schema-credit.html" .)) -}}{{- end -}}
+  {{- with $page.Params.translation -}}
+    {{- $original := dict "@type" "CreativeWork" "name" (or .title $page.Title) -}}
+    {{- with .url -}}{{- $original = merge $original (dict "url" .) -}}{{- end -}}
+    {{- with .language -}}{{- $original = merge $original (dict "inLanguage" .) -}}{{- end -}}
+    {{- with $authors -}}{{- $original = merge $original (dict "author" .) -}}{{- end -}}
+    {{- $schema = merge $schema (dict "translationOfWork" $original) -}}
+  {{- end -}}
+  {{- with $page.GetTerms "tags" -}}
+    {{- $keywords := slice -}}
+    {{- range . -}}{{- $keywords = $keywords | append .Title -}}{{- end -}}
+    {{- $schema = merge $schema (dict "keywords" $keywords) -}}
+  {{- end -}}
+  {{- if not $page.Date.IsZero -}}
+    {{- $schema = merge $schema (dict "datePublished" ($page.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- if not $page.Lastmod.IsZero -}}
+    {{- $schema = merge $schema (dict "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- with .cover -}}
+    {{- $image := dict "@type" "ImageObject" "url" .absolute "contentUrl" .absolute -}}
+    {{- with .alt -}}{{- $image = merge $image (dict "description" .) -}}{{- end -}}
+    {{- with .width -}}{{- $image = merge $image (dict "width" .) -}}{{- end -}}
+    {{- with .height -}}{{- $image = merge $image (dict "height" .) -}}{{- end -}}
+    {{- with .caption -}}{{- $image = merge $image (dict "caption" .) -}}{{- end -}}
+    {{- with .credit -}}{{- $image = merge $image (dict "creditText" .) -}}{{- end -}}
+    {{- $schema = merge $schema (dict "image" $image) -}}
+  {{- end -}}
+  {{- with or $page.Params.exhibitionid $page.Params.portfoliourl -}}{{- $schema = merge $schema (dict "about" (dict "@id" .)) -}}{{- end -}}
+{{- else if .pager -}}
+  {{- $items := slice -}}
+  {{- range $i, $post := .pager.Pages -}}
+    {{- $url := (partial "page-urls.html" $post).canonical -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $url "name" $post.Title) -}}
+  {{- end -}}
+  {{- $list := dict "@type" "ItemList" "itemListElement" $items -}}
+  {{- if and $page.IsHome (eq .pager.PageNumber 1) -}}
+    {{- $blog := merge $schema (dict "@type" "Blog" "@id" $blogID "name" site.Title "isPartOf" (dict "@id" $siteID) "publisher" $publisher "mainEntity" $list) -}}
+    {{- with site.Params.author -}}{{- $blog = merge $blog (dict "author" (partial "schema-credit.html" .)) -}}{{- end -}}
+    {{- $website := dict "@type" "WebSite" "@id" $siteID "name" site.Title "url" $base "inLanguage" .language "publisher" $publisher -}}
+    {{- $schema = dict "@graph" (slice $website $blog) -}}
+  {{- else -}}
+    {{- $schema = merge $schema (dict "@type" "CollectionPage" "publisher" $publisher "name" $page.Title "isPartOf" (dict "@id" $blogID) "mainEntity" $list) -}}
+  {{- end -}}
+{{- end }}
+<script type="application/ld+json">{{ merge $context $schema | jsonify | safeJS }}</script>

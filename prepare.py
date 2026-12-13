@@ -4,7 +4,7 @@ import concurrent.futures, hashlib, json, subprocess, urllib.parse, zipfile
 
 with zipfile.ZipFile("barber-source.zip") as source:
     for name in source.namelist():
-        if not Path(name).exists():
+        if name.endswith((".woff2", ".png", ".ico")) and not Path(name).exists():
             source.extract(name)
 
 def restore(row):

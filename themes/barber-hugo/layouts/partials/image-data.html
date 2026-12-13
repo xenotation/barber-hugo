@@ -1,0 +1,41 @@
+{{- $spec := .spec -}}
+{{- $page := .page -}}
+{{- $src := $spec.src -}}
+{{- $absolute := absURL (strings.TrimPrefix "/" $src) -}}
+{{- $relative := relURL (strings.TrimPrefix "/" $src) -}}
+{{- $width := $spec.width -}}
+{{- $height := $spec.height -}}
+{{- $variants := slice -}}
+{{- if findRE "^https?://" $src -}}
+  {{- $absolute = $src -}}
+  {{- $relative = $src -}}
+{{- else -}}
+  {{- $local := strings.TrimPrefix "/" $src -}}
+  {{- $resource := false -}}
+  {{- if not (hasPrefix $src "/") -}}
+    {{- $resource = $page.Resources.Get $local -}}
+  {{- end -}}
+  {{- with or $resource (resources.Get $local) -}}
+    {{- $absolute = .Permalink -}}
+    {{- $relative = .RelPermalink -}}
+    {{- $subtype := .MediaType.SubType -}}
+    {{- if in (slice "jpeg" "png" "webp" "gif" "bmp" "tiff") $subtype -}}
+      {{- $width = .Width -}}
+      {{- $height = .Height -}}
+      {{- if and $.resize (in (slice "jpeg" "png" "webp") $subtype) -}}
+        {{- $format := cond hugo.IsExtended "webp" (cond (eq $subtype "jpeg") "jpg" "png") -}}
+        {{- $original := . -}}
+        {{- range $size := slice 480 768 1200 1600 -}}
+          {{- if lt $size $width -}}
+            {{- $processed := $original.Resize (printf "%dx %s q83" $size $format) -}}
+            {{- $variants = $variants | append (printf "%s %dw" $processed.RelPermalink $size) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- with $variants -}}
+          {{- $variants = . | append (printf "%s %dw" $relative $width) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "absolute" $absolute "src" $relative "width" $width "height" $height "alt" $spec.alt "caption" $spec.caption "credit" $spec.credit "srcset" (delimit $variants ", ")) -}}
