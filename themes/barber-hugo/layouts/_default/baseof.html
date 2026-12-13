@@ -1,4 +1,3 @@
-{{- $page := . -}}
 {{- $pager := false -}}
 {{- if .IsHome -}}
   {{- $pager = .Paginate (partial "chronological.html" (where site.RegularPages "Section" "posts")) -}}
@@ -13,24 +12,28 @@
   {{ partial "head.html" (dict "page" . "pager" $pager) }}
   {{ $css := resources.Concat "css/theme.css" (slice (resources.Get "css/fonts.css") (resources.Get "css/barber.css")) | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-  {{ if partial "newsletter-enabled.html" . }}
-    {{ $js := resources.Get "js/newsletter.js" | minify | fingerprint }}
-    <script defer src="{{ $js.RelPermalink }}"></script>
+  {{ if eq .Section "posts" }}
+    {{ $zoom := resources.Get "vendor/medium-zoom.js" | minify | fingerprint }}
+    {{ $lightbox := resources.Get "js/lightbox.js" | minify | fingerprint }}
+    <script defer src="{{ $zoom.RelPermalink }}"></script>
+    <script defer src="{{ $lightbox.RelPermalink }}"></script>
+  {{ else if or $pager (eq .Type "experiment") }}
+    {{ $grid := resources.Get "js/masonry.js" | minify | fingerprint }}
+    <script defer src="{{ $grid.RelPermalink }}"></script>
   {{ end }}
 </head>
 <body>
+  {{ partial "hover.html" . }}
   <a class="skip-link" href="#main">Към съдържанието</a>
   <header class="masthead">
     <a class="wordmark" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} — начало">
       {{ partial "wordmark.html" . }}
     </a>
+    {{ with site.Params.subtitle }}<p class="site-subtitle">{{ . }}</p>{{ end }}
   </header>
   <main id="main" tabindex="-1">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
-  {{ if partial "newsletter-enabled.html" $page }}
-    {{ partial "newsletter.html" $page }}
-  {{ end }}
 </body>
 </html>

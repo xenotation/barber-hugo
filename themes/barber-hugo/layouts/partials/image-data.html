@@ -11,11 +11,16 @@
   {{- $relative = $src -}}
 {{- else -}}
   {{- $local := strings.TrimPrefix "/" $src -}}
-  {{- $resource := false -}}
-  {{- if not (hasPrefix $src "/") -}}
+  {{- $resource := resources.Get (strings.TrimPrefix "assets/images/" $local) -}}
+  {{- $old := false -}}
+  {{- $target := $local -}}
+  {{- if and $page.File (not (hasPrefix $src "/")) -}}
+    {{- $key := path.Join (path.Base $page.File.Dir) $local -}}
     {{- $resource = $page.Resources.Get $local -}}
+    {{- $old = index site.Data.legacy $key -}}
+    {{- $target = or $old.path (path.Join "images" $key) -}}
   {{- end -}}
-  {{- with or $resource (resources.Get $local) -}}
+  {{- with and $resource (resources.Copy $target $resource) -}}
     {{- $absolute = .Permalink -}}
     {{- $relative = .RelPermalink -}}
     {{- $subtype := .MediaType.SubType -}}
@@ -35,6 +40,16 @@
           {{- $variants = . | append (printf "%s %dw" $relative $width) -}}
         {{- end -}}
       {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- with $old -}}
+      {{- /* Prefer the local file as soon as it exists. */ -}}
+      {{- $rev := or .revision "efa3af351ee2a1169032da3ff60eb853a258b467" -}}
+      {{- $source := printf "https://raw.githubusercontent.com/xenotation/newdegen/%s/" $rev -}}
+      {{- $absolute = or .url (print $source (replace .path " " "%20")) -}}
+      {{- $relative = $absolute -}}
+      {{- $width = .width -}}
+      {{- $height = .height -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

@@ -1,0 +1,6 @@
+{{- $owner := site.Params.author -}}
+{{- if or (eq .name $owner.name) (in $owner.alternatename .name) -}}
+  <a href="{{ $owner.url }}">{{ .name }}</a>
+{{- else -}}
+  {{ .name }}
+{{- end -}}

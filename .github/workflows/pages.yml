@@ -12,10 +12,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Prepare source and verified images
-        run: |
-          echo '3e4336f92d54351c0f157a132f78cbe0b677b995586895a0973af2860b98cc48  barber-source.zip' | sha256sum -c -
-          python3 prepare.py
       - name: Build and verify
         env:
           HUGO_PARAMS_PRIMARYORIGIN: https://blog.newdegeneration.xyz/

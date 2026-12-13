@@ -14,7 +14,7 @@ tags:
 - Теоретични Фикциии
 - Пълп
 cover:
-  src: /assets/images/inside-AOE.jpg
+  src: inside-AOE.jpg
   alt: Йоан Павел II в автомобил след атентата
 authors:
 - name: CCRU

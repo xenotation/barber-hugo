@@ -1,18 +1,16 @@
 {{ define "main" }}
-<article class="container register">
-  <h1>{{ .Title }}</h1>
-  <p>{{ .Description }}</p>
-  <dl>
-    {{ range .Params.entries }}
-    {{ $post := site.GetPage (printf "/posts/%s" .post) }}
-    {{ if not $post }}{{ errorf "Missing glossary reference %s" .post }}{{ end }}
-    <div id="{{ .id }}">
-      <dt><a href="#{{ .id }}">{{ .name }}</a></dt>
-      <dd>{{ .definition }}
-        <a href="{{ (partial "page-urls.html" $post).link }}">{{ $post.Title }} →</a>
-      </dd>
-    </div>
-    {{ end }}
-  </dl>
-</article>
+  <div class="container register">
+    <header class="archive-heading">
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Description }}</p>
+    </header>
+    <dl>
+      {{ range partial "topics.html" . }}
+        <div>
+          <dt><a href="{{ .RelPermalink }}">{{ .Title }} <sup>{{ len .RegularPages }}</sup></a></dt>
+          <dd>{{ .Description }}</dd>
+        </div>
+      {{ end }}
+    </dl>
+  </div>
 {{ end }}

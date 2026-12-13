@@ -1,0 +1,126 @@
+# Old public paths and image sizes for the original posts. New posts need no entry.
+aoe/AOE.jpg: {width: 1200, height: 729, path: assets/images/AOE.jpg}
+fractals/5t1K75o.jpg: {width: 3016, height: 2155, url: 'https://i.imgur.com/5t1K75o.jpg'}
+fractals/948Xejg.jpg: {width: 1444, height: 1444, url: 'https://i.imgur.com/948Xejg.jpg'}
+fractals/JLmmvaz.jpg: {width: 5000, height: 3200, url: 'https://i.imgur.com/JLmmvaz.jpg'}
+fractals/Keleezc.jpg: {width: 1218, height: 1218, url: 'https://i.imgur.com/Keleezc.jpg'}
+fractals/LuPQY8C.jpg: {width: 1200, height: 1005, url: 'https://i.imgur.com/LuPQY8C.jpg'}
+fractals/asd121.gif: {width: 485, height: 442, path: assets/images/asd121.gif}
+fractals/ezgif-4-6d5053e38f83.gif: {width: 1800, height: 200, path: assets/images/ezgif-4-6d5053e38f83.gif}
+fractals/flesh_interface1.jpg: {width: 2098, height: 2623, path: assets/images/fractals/flesh_interface1.jpg}
+fractals/flesh_interface2.jpg: {width: 1677, height: 2096, path: assets/images/fractals/flesh_interface2.jpg}
+fractals/flesh_interface3.jpg: {width: 1547, height: 1934, path: assets/images/fractals/flesh_interface3.jpg}
+fractals/flesh_interface4.jpg: {width: 1547, height: 1934, path: assets/images/fractals/flesh_interface4.jpg}
+fractals/linear snow snow1.jpg: {width: 1072, height: 1072, path: assets/images/fractals/linear snow snow1.jpg}
+fractals/linear snow snow2.jpg: {width: 1271, height: 1271, path: assets/images/fractals/linear snow snow2.jpg}
+fractals/linear snow snow3.jpg: {width: 1735, height: 1735, path: assets/images/fractals/linear snow snow3.jpg}
+fractals/mNtDIh6.jpg: {width: 900, height: 643, url: 'https://i.imgur.com/mNtDIh6.jpg'}
+fractals/onwardtokaddath1.jpg: {width: 2183, height: 2183, path: assets/images/fractals/onwardtokaddath1.jpg}
+fractals/onwardtokaddath2.jpg: {width: 1701, height: 1701, path: assets/images/fractals/onwardtokaddath2.jpg}
+fractals/onwardtokaddath3.jpg: {width: 1701, height: 1701, path: assets/images/fractals/onwardtokaddath3.jpg}
+fractals/onwardtokaddath4.jpg: {width: 1522, height: 1522, path: assets/images/fractals/onwardtokaddath4.jpg}
+fractals/onwardtokaddath5.jpg: {width: 1150, height: 1150, path: assets/images/fractals/onwardtokaddath5.jpg}
+fractals/ueea2qu.jpg: {width: 840, height: 704, url: 'https://i.imgur.com/ueea2qu.jpg'}
+velocifero/P8180644-1.jpg: {width: 4101, height: 2929, path: assets/images/JPEG/P8180644-1.jpg, revision: c2bff76308d921667accc34e7dbf4e9373943b82}
+velocifero/P8180655-1.jpg: {width: 4608, height: 3072, path: assets/images/JPEG/P8180655-1.jpg, revision: c2bff76308d921667accc34e7dbf4e9373943b82}
+velocifero/P8180661-1.jpg: {width: 3072, height: 4608, path: assets/images/JPEG/P8180661-1.jpg, revision: c2bff76308d921667accc34e7dbf4e9373943b82}
+velocifero/P8180662-1.jpg: {width: 3072, height: 4608, path: assets/images/JPEG/P8180662-1.jpg, revision: c2bff76308d921667accc34e7dbf4e9373943b82}
+velocifero/P8180664-1.jpg: {width: 4608, height: 3072, path: assets/images/JPEG/P8180664-1.jpg, revision: c2bff76308d921667accc34e7dbf4e9373943b82}
+velocifero/P8180666-1.jpg: {width: 4539, height: 3026, path: assets/images/JPEG/P8180666-1.jpg, revision: c2bff76308d921667accc34e7dbf4e9373943b82}
+ballard-manifesto/The Eye of Silence.jpg: {width: 1059, height: 808, path: assets/images/ballard/The Eye of Silence.jpg}
+ballard-manifesto/WQ_004_large.png: {width: 700, height: 467, path: assets/images/ballard/WQ_004_large.png}
+ballard-manifesto/ballard_signiture.png: {width: 500, height: 195, path: assets/images/ballard/ballard_signiture.png}
+ballard-manifesto/tekla_aleksieva.jpg: {width: 768, height: 432, path: assets/images/ballard/tekla_aleksieva.jpg}
+ballard-vacation/Klasen2_525.jpg: {width: 803, height: 1014, path: assets/images/ballard/Klasen2_525.jpg}
+ballard-vacation/ballard_basein.png: {width: 900, height: 674, path: assets/images/ballard/ballard_basein.png}
+ballard-vacation/ballard_baslab.png: {width: 900, height: 674, path: assets/images/ballard/ballard_baslab.png}
+ballard-vacation/ballard_glarus.jpg: {width: 512, height: 360, path: assets/images/ballard/ballard_glarus.jpg}
+ballard-vacation/ballard_hotel2.png: {width: 951, height: 714, path: assets/images/ballard/ballard_hotel2.png}
+ballard-vacation/ballard_labirint.png: {width: 900, height: 674, path: assets/images/ballard/ballard_labirint.png}
+ballard-vacation/ballard_mark.png: {width: 512, height: 465, path: assets/images/ballard/ballard_mark.png}
+ballard-vacation/ballard_ograda.png: {width: 1125, height: 630, path: assets/images/ballard/ballard_ograda.png}
+ballard-vacation/ballard_plaj.png: {width: 471, height: 636, path: assets/images/ballard/ballard_plaj.png}
+ballard-vacation/ballard_vodkakolelo.png: {width: 512, height: 351, path: assets/images/ballard/ballard_vodkakolelo.png}
+ballard-vacation/karti4ki_hotel.png: {width: 800, height: 533, path: assets/images/ballard/karti4ki_hotel.png}
+ballard-vacation/karti4ki_lodka.png: {width: 800, height: 533, path: assets/images/ballard/karti4ki_lodka.png}
+corona-demonology/3321.jpg: {width: 2571, height: 1758, path: assets/images/Corona/3321.jpg}
+corona-demonology/Schongauer_Anthony.jpg: {width: 904, height: 1200, path: assets/images/Corona/Schongauer_Anthony.jpg}
+corona-demonology/asdeq.jpg: {width: 1200, height: 1109, path: assets/images/Corona/asdeq.jpg}
+corona-demonology/colortemplate.jpg: {width: 1000, height: 675, path: assets/images/Corona/colortemplate.jpg}
+cyberpostive-nick-land/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg: {width: 1063, height: 759, path: assets/images/The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg}
+cyberpostive-nick-land/do_androids_dream_of_electric_sheep.jpg: {width: 900, height: 677, path: assets/images/do_androids_dream_of_electric_sheep.jpg}
+cyberpostive-nick-land/furerbunker.webp: {width: 772, height: 516, path: assets/images/furerbunker.webp}
+cyberpostive-nick-land/neuromancer_game_1988.webp: {width: 1200, height: 675, path: assets/images/neuromancer_game_1988.webp}
+cyberpostive-nick-land/orphan_drift_1996.jpg: {width: 800, height: 527, path: assets/images/orphan_drift_1996.jpg}
+cyberpostive-nick-land/oruburus_feedback.png: {width: 444, height: 338, path: assets/images/oruburus_feedback.png}
+cyberpostive-nick-land/positive_negative_feedback.png: {width: 966, height: 384, path: assets/images/positive_negative_feedback.png}
+geotrauma/Knight's_tour_anim_2.gif: {width: 408, height: 408, path: assets/images/Knight's_tour_anim_2.gif}
+geotrauma/fakeboys1.png: {width: 863, height: 1157, path: assets/images/fakeboys1.png}
+geotrauma/hekel_long.gif: {width: 320, height: 320, path: assets/images/hekel_long.gif}
+geotrauma/plutonics_II.jpg: {width: 667, height: 951, path: assets/images/plutonics_II.jpg}
+glosolalia-xenoglasia/xenoglasia.jpeg: {width: 886, height: 730, path: assets/images/xenoglasia.jpeg}
+herzog-minessota-declartion/lessons-of-darkness.jpg: {width: 1440, height: 750, path: assets/images/lessons-of-darkness.jpg}
+hyperstition/migrane_map.jpg: {width: 591, height: 812, path: assets/images/migrane_map.jpg}
+inside-the-aoe/inside-AOE.jpg: {width: 1280, height: 952, path: assets/images/inside-AOE.jpg}
+latent-space/latent_space.png: {width: 1200, height: 799, path: assets/images/latent_space.png}
+latent-space/latent_space_02.png: {width: 857, height: 1200, path: assets/images/latent_space_02.png}
+latent-space/latent_space_04.png: {width: 1230, height: 819, path: assets/images/latent_space_04.png}
+latent-space/latent_space_06.png: {width: 1230, height: 874, path: assets/images/latent_space_06.png}
+latent-space/latent_space_08.png: {width: 1230, height: 820, path: assets/images/latent_space_08.png}
+latent-space/latent_space_09.png: {width: 1230, height: 738, path: assets/images/latent_space_09.png}
+music-for-a-new-nightlife/apteka.jpg: {width: 691, height: 922, path: assets/images/music/apteka.jpg}
+music-for-a-new-nightlife/borromean.png: {width: 348, height: 336, path: assets/images/music/borromean.png}
+music-for-a-new-nightlife/bydf.png: {width: 110, height: 538, path: assets/images/music/bydf.png}
+music-for-a-new-nightlife/god_pan_indahood.jpg: {width: 864, height: 1152, path: assets/images/music/god_pan_indahood.jpg}
+music-for-a-new-nightlife/iching.png: {width: 300, height: 300, path: assets/images/music/iching.png}
+music-for-a-new-nightlife/matrix_shit.jpg: {width: 1521, height: 1140, path: assets/images/music/matrix_shit.jpg}
+neatest-trick/uncleted.jpeg: {width: 2993, height: 1691, path: assets/images/uncleted.jpeg}
+objects-all-the-way-down/fourfold_1.png: {width: 900, height: 764, path: assets/images/objects/fourfold_1.png}
+objects-all-the-way-down/fourfold_2.png: {width: 900, height: 900, path: assets/images/objects/fourfold_2.png}
+objects-all-the-way-down/fourfold_3.png: {width: 1000, height: 997, path: assets/images/objects/fourfold_3.png}
+objects-all-the-way-down/spiral.jpg: {width: 840, height: 960, path: assets/images/objects/spiral.jpg}
+quabbala-101/unpublished_numogram.png: {width: 960, height: 1200, path: assets/images/unpublished_numogram.png}
+re-process-map/AI-map-varna.webp: {width: 1386, height: 1960, path: assets/images/reproc-map/AI-map-varna.webp}
+re-process-map/alien-number-1.png: {width: 250, height: 136, path: assets/images/reproc-map/alien-number-1.png}
+re-process-map/alien-number-2.png: {width: 250, height: 136, path: assets/images/reproc-map/alien-number-2.png}
+re-process-map/alien-number-3.png: {width: 250, height: 110, path: assets/images/reproc-map/alien-number-3.png}
+re-process-map/alien-number-4.png: {width: 250, height: 110, path: assets/images/reproc-map/alien-number-4.png}
+re-process-map/alien-number-5.png: {width: 250, height: 110, path: assets/images/reproc-map/alien-number-5.png}
+re-process-map/alien-number-6.png: {width: 250, height: 110, path: assets/images/reproc-map/alien-number-6.png}
+re-process-map/no-original.webp: {width: 1213, height: 1735, path: assets/images/reproc-map/no-original.webp}
+templeton-episode/tempelton.gif: {width: 460, height: 576, path: assets/images/tempelton.gif}
+term-vs-avatar/fisher_akira.jpg: {width: 1180, height: 685, path: assets/images/fisher_akira.jpg}
+the-coils-of-the-serpent/art.html.png: {width: 850, height: 607, path: assets/images/dizer/art.html.png}
+the-coils-of-the-serpent/goya_sleep_ofreason.png: {width: 687, height: 858, path: assets/images/dizer/goya_sleep_ofreason.png}
+the-coils-of-the-serpent/nagasaki.png: {width: 1000, height: 257, path: assets/images/dizer/nagasaki.png}
+the-coils-of-the-serpent/shanon_feedback_loop.png: {width: 1298, height: 696, path: assets/images/dizer/shanon_feedback_loop.png}
+the-coils-of-the-serpent/shanon_word_space.png: {width: 500, height: 366, path: assets/images/dizer/shanon_word_space.png}
+the-coils-of-the-serpent/strangelove.jpg: {width: 971, height: 582, path: assets/images/dizer/strangelove.jpg}
+the-coils-of-the-serpent/strangelove.png: {width: 971, height: 582, path: assets/images/dizer/strangelove.png, revision: c2bff76308d921667accc34e7dbf4e9373943b82}
+the-coils-of-the-serpent/wiener_anti_aircraft_path.png: {width: 844, height: 359, path: assets/images/dizer/wiener_anti_aircraft_path.png}
+unsound-hikikomori/nhk.gif: {width: 338, height: 188, path: assets/images/nhk.gif}
+unsound-hikikomori/nhk2.gif: {width: 716, height: 387, path: assets/images/nhk2.gif}
+unsound-hikikomori/nhk2.jpg: {width: 1920, height: 1080, path: assets/images/nhk2.jpg}
+unsound-hikikomori/nhk3.gif: {width: 500, height: 276, path: assets/images/nhk3.gif}
+unsound-hikikomori/nhk3.jpg: {width: 1920, height: 1080, path: assets/images/nhk3.jpg}
+xenofeminism/10.png: {width: 263, height: 256, path: assets/images/XF/10.png}
+xenofeminism/14.png: {width: 1816, height: 1558, path: assets/images/XF/14.png}
+xenofeminism/15.png: {width: 3044, height: 3044, path: assets/images/XF/15.png}
+xenofeminism/16.png: {width: 686, height: 835, path: assets/images/XF/16.png}
+xenofeminism/17.png: {width: 129, height: 824, path: assets/images/XF/17.png}
+xenofeminism/18.png: {width: 550, height: 835, path: assets/images/XF/18.png}
+xenofeminism/20.png: {width: 995, height: 1000, path: assets/images/XF/20.png}
+xenofeminism/21.png: {width: 319, height: 400, path: assets/images/XF/21.png}
+xenofeminism/22.png: {width: 319, height: 390, path: assets/images/XF/22.png}
+xenofeminism/24.png: {width: 330, height: 398, path: assets/images/XF/24.png}
+xenofeminism/F.png: {width: 1564, height: 1564, path: assets/images/XF/F.png}
+xenofeminism/Godward-In_the_Days_of_Sappho-19041.png: {width: 2667, height: 2613, path: assets/images/XF/Godward-In_the_Days_of_Sappho-19041.png}
+xenofeminism/giger.jpg: {width: 800, height: 640, path: assets/images/XF/giger.jpg}
+xenofeminism/k.png: {width: 1528, height: 1527, path: assets/images/XF/k.png}
+xenofeminism/o.png: {width: 3909, height: 3909, path: assets/images/XF/o.png}
+xenofeminism/oxoa.png: {width: 715, height: 1098, path: assets/images/XF/oxoa.png}
+xenofeminism/oxob.png: {width: 659, height: 748, path: assets/images/XF/oxob.png}
+xenofeminism/s.png: {width: 1198, height: 1199, path: assets/images/XF/s.png}
+xenofeminism/z.png: {width: 494, height: 494, path: assets/images/XF/z.png}
+young-girl-01/young_girl.png: {width: 898, height: 1123, path: assets/images/young_girl.png}
+young-girl-02/young_girl0.png: {width: 898, height: 1123, path: assets/images/young_girl0.png}

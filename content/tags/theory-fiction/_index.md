@@ -1,6 +1,6 @@
 ---
-title: theory-fiction
+title: Theory-fiction
+tag: theory-fiction
 url: /tag/theory-fiction/
-seoTitle: Текстове относно theory-fiction | НОВА ДЕГЕНЕРАЦИЯ
-description: Текстове и преводи по темата „theory-fiction“.
+description: Писане, в което измислени персонажи, места и документи служат за философски експеримент. В „Ре:Процес“ този експеримент приема формата на туристическа карта.
 ---

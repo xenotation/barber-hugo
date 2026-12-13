@@ -12,7 +12,7 @@ tags:
 - Пълп
 - Странни Истории
 cover:
-  src: /assets/images/ballard/Klasen2_525.jpg
+  src: Klasen2_525.jpg
   alt: Колаж от фрагменти на лица и очи
 authors:
 - name: Дж. Г. Балард
@@ -32,7 +32,7 @@ translation:
 
 *Диана*
 
-![спекулативна фикция](/assets/images/ballard/karti4ki_lodka.png)
+![спекулативна фикция](karti4ki_lodka.png)
 
 ---
 
@@ -42,7 +42,7 @@ translation:
 
 *Диана*
 
-![слънчев бряг](/assets/images/ballard/ballard_mark.png)
+![слънчев бряг](ballard_mark.png)
 
 ---
 
@@ -54,7 +54,7 @@ translation:
 
 *Диана*
 
-![безкрайна ваканция](/assets/images/ballard/ballard_plaj.png)
+![безкрайна ваканция](ballard_plaj.png)
 
 ---
 
@@ -64,7 +64,7 @@ translation:
 
 *Диана*
 
-![Джеймс Балард](/assets/images/ballard/ballard_basein.png)
+![Джеймс Балард](ballard_basein.png)
 
 ---
 
@@ -74,7 +74,7 @@ translation:
 
 *Диана*
 
-![гларуси фашисти](/assets/images/ballard/ballard_glarus.jpg)
+![гларуси фашисти](ballard_glarus.jpg)
 
 ---
 
@@ -84,7 +84,7 @@ translation:
 
 *Диана*
 
-![Небостъргач](/assets/images/ballard/ballard_labirint.png)
+![Небостъргач](ballard_labirint.png)
 
 ---
 
@@ -94,7 +94,7 @@ translation:
 
 *Диана*
 
-![ballard](/assets/images/ballard/ballard_vodkakolelo.png)
+![ballard](ballard_vodkakolelo.png)
 
 ---
 
@@ -104,7 +104,7 @@ translation:
 
 *Диана*
 
-![ол инклузив ад](/assets/images/ballard/ballard_ograda.png)
+![ол инклузив ад](ballard_ograda.png)
 
 ---
 
@@ -114,7 +114,7 @@ translation:
 
 *Диана*
 
-![пълп фиклция](/assets/images/ballard/ballard_baslab.png)
+![пълп фиклция](ballard_baslab.png)
 
 ---
 
@@ -124,7 +124,7 @@ translation:
 
 *Диана*
 
-![Джеймс Греъм Балард](/assets/images/ballard/ballard_hotel2.png)
+![Джеймс Греъм Балард](ballard_hotel2.png)
 
 ---
 
@@ -134,7 +134,7 @@ translation:
 
 *Диана*
 
-![Катастрофа Балард](/assets/images/ballard/karti4ki_hotel.png)
+![Катастрофа Балард](karti4ki_hotel.png)
 
 *превод Н. Д.*
 

@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <div class="container experiment">
+    <h1 class="visually-hidden">{{ .Title }}</h1>
+    {{ $posts := where site.RegularPages "Section" "posts" }}
+    {{ partial "post-list.html" (dict "Pages" $posts.ByDate.Reverse "TotalPages" 1) }}
+    <aside>
+      <h2><a href="{{ "terms/" | relURL }}">Теми</a></h2>
+      {{ range partial "topics.html" . }}
+        <a href="{{ .RelPermalink }}">{{ .Title }} <sup>{{ len .RegularPages }}</sup></a>
+      {{ end }}
+    </aside>
+  </div>
+{{ end }}

@@ -13,7 +13,7 @@ tags:
 - Теоретични Фикциии
 - Пълп
 cover:
-  src: /assets/images/AOE.jpg
+  src: AOE.jpg
   alt: Разрушени храмове и облаци над Атлантида в картина на Николай Рьорих
 authors:
 - name: CCRU

@@ -10,7 +10,7 @@ tags:
 - Марк Фишър
 - Ник Ланд
 cover:
-  src: /assets/images/fisher_akira.jpg
+  src: fisher_akira.jpg
   alt: Кадър от „Акира“ с мотоциклет на червен фон
 authors:
 - name: Марк Фишър

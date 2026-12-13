@@ -32,11 +32,11 @@ footnote = true
 unsafe = false
 
 [params]
+subtitle = ""
 seoTitle = "Блог за Окултура | НОВА ДЕГЕНЕРАЦИЯ"
 description = "„Нова дегенерация“ е блог на Никола Стоянов (Nikola Stoyanov) за изкуство, философия и окултура. Авторски текстове и преводи на български."
 indexable = false
 primaryOrigin = ""
-portfolio = "https://newdegeneration.xyz/bg/"
 favicon = "/assets/images/favicon.ico"
 
 [params.author]
@@ -52,12 +52,19 @@ type = "Person"
 src = "/assets/images/seo.png"
 alt = "Изображение на Нова дегенерация"
 
-[params.newsletter]
-enabled = true
+[params.signup]
 netlify = false
-mailbox = "av0id.biz@gmail.com"
-action = ""
-emailField = "email"
+delayMinutes = 5
+subject = "[NEWDEGEN] New subscriber"
+label = "Нови текстове, преводи и изложби по имейл"
 
 [markup.goldmark.parser]
 wrapStandAloneImageWithinParagraph = false
+
+
+# Publish post images via the image template, keeping extensionless URLs clear.
+[[cascade]]
+  [cascade._target]
+    path = "/posts/**"
+  [cascade._build]
+    publishResources = false

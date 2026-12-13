@@ -6,7 +6,7 @@ draft: true
 tags:
 - Нумерология
 cover:
-  src: /assets/images/young_girl0.png
+  src: young_girl0.png
   alt: Младото-Момиче като военна-машина
 authors:
 - name: Тикун

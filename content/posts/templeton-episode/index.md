@@ -13,7 +13,7 @@ tags:
 - Кант
 - АОЕ
 cover:
-  src: /assets/images/tempelton.gif
+  src: tempelton.gif
   alt: Портрет в овална рамка върху черен фон
 authors:
 - name: CCRU

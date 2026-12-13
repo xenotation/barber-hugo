@@ -11,7 +11,7 @@ tags:
 - Хиперверия
 - Лъвкрафт
 cover:
-  src: /assets/images/migrane_map.jpg
+  src: migrane_map.jpg
   alt: Последователност от рисунки на зрителна аура
 authors:
 - name: Линда Трент

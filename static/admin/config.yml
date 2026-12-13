@@ -1,0 +1,178 @@
+backend:
+  name: github
+  repo: xenotation/barber-hugo
+  branch: main
+  site_domain: blog.newdegeneration.xyz
+
+site_url: https://blog.newdegeneration.xyz
+display_url: https://blog.newdegeneration.xyz
+media_folder: assets
+public_folder: /assets/images
+local_backend: true
+editor:
+  preview: false
+
+collections:
+  - name: tags
+    label: Теми
+    label_singular: Тема
+    folder: content/tags
+    path: "{{slug}}/_index"
+    summary: "{{fields.title}}"
+    identifier_field: tag
+    create: true
+    delete: false
+    fields:
+      - {name: title, label: Заглавие}
+      - {name: tag, label: Ключ на темата, hint: "За нова тема използвай заглавието. Не променяй старите ключове."}
+      - {name: description, label: Описание, widget: text}
+      - {name: url, label: Адрес, required: false, hint: "Запази старите адреси. За нова тема остави празно."}
+      - {name: seoTitle, label: SEO заглавие, required: false}
+      - {name: seoDescription, label: SEO описание, widget: text, required: false}
+      - {name: noindex, label: Без индексиране, widget: boolean, required: false}
+      - {name: body, label: Допълнителен текст, widget: text, required: false}
+
+  - name: posts
+    label: Текстове
+    label_singular: Текст
+    folder: content/posts
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    delete: false
+    fields: &post
+      - {name: title, label: Заглавие}
+      - {name: subtitle, label: Подзаглавие, required: false, hint: "Втори ред с по-малък шрифт под основното заглавие."}
+      - {name: draft, label: Чернова, widget: boolean, required: false, default: false, hint: "Черновите се виждат в публичното хранилище."}
+      - {name: date, label: Публикувано, widget: datetime, picker_utc: true}
+      - {name: lastmod, label: Последна редакция, widget: datetime, picker_utc: true, required: false, default: ""}
+      - {name: url, label: Постоянен адрес, required: false, hint: "Запази адреса на публикуван текст. За нов текст остави празно или използвай /slug.html."}
+      - {name: description, label: Описание, widget: text}
+      - {name: excerpt, label: Откъс в архива, widget: text, required: false}
+      - name: tags
+        label: Теми
+        widget: relation
+        collection: tags
+        search_fields: [title, tag]
+        display_fields: [title]
+        value_field: tag
+        multiple: true
+        required: false
+      - name: cover
+        label: Заглавно изображение
+        widget: object
+        fields: &image
+          - {name: src, label: Изображение, widget: image, choose_url: true}
+          - {name: alt, label: Описание на изображението}
+          - {name: caption, label: Надпис, required: false}
+          - {name: credit, label: Авторски кредит, required: false}
+      - name: authors
+        label: Автори
+        widget: list
+        required: false
+        hint: "За авторски текст на Никола остави празно. За превод въведи оригиналните автори."
+        fields:
+          - {name: name, label: Име}
+          - {name: type, label: Вид, widget: select, options: [Person, Organization], required: false}
+          - {name: alternateName, label: Друго име, required: false}
+          - {name: url, label: Адрес за метаданни, required: false}
+          - {name: id, label: Идентификатор, required: false}
+          - {name: sameAs, label: Свързани профили, widget: list, required: false}
+      - name: translation
+        label: Превод
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Само за преводи. По подразбиране преводачът е Никола Стоянов."
+        fields:
+          - {name: language, required: false, label: Език на оригинала, hint: "en, fr, de…"}
+          - {name: title, label: Оригинално заглавие, required: false}
+          - {name: url, label: Оригинален текст, required: false}
+          - name: translator
+            label: Друг преводач
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {name: name, label: Име, required: false}
+              - {name: alternateName, label: Друго име, required: false}
+              - {name: url, label: Адрес за метаданни, required: false}
+              - {name: id, label: Идентификатор, required: false}
+              - {name: sameAs, label: Свързани профили, widget: list, required: false}
+      - name: body
+        label: Текст · Markdown
+        widget: text
+        hint: 'Странична бележка {{< sidenote >}}Текст{{< /sidenote >}} · Под линия [^1] и [^1]: Текст · Изображение ![Описание](photo.jpg)'
+      - {name: footnoteTitle, label: Заглавие на бележките, required: false}
+      - {name: contentLanguage, label: Език на текста, required: false, hint: "bg-BG или en"}
+      - {name: seoTitle, label: SEO заглавие, required: false}
+      - {name: seoDescription, label: SEO описание, widget: text, required: false}
+      - name: socialImage
+        label: Изображение за споделяне
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - {name: src, label: Изображение, widget: image, required: false}
+          - {name: alt, label: Описание на изображението, required: false}
+      - {name: canonical, label: Каноничен адрес, required: false}
+      - {name: noindex, label: Без индексиране, widget: boolean, required: false}
+      - {name: keepHtmlExtension, label: Запази .html в адреса, widget: boolean, required: false}
+
+  - name: art
+    label: Арт архив
+    folder: content/posts/art
+    path: "{{slug}}/index"
+    media_folder: ""
+    public_folder: ""
+    delete: false
+    fields: *post
+
+  - name: settings
+    label: Настройки
+    files:
+      - name: index
+        label: Регистър на темите
+        file: content/terms.md
+        fields:
+          - {name: title, label: Заглавие}
+          - {name: description, label: Въведение, widget: text}
+          - {name: type, widget: hidden, default: glossary}
+          - {name: url, widget: hidden, default: /terms/}
+      - name: site
+        label: Сайт и автор
+        file: hugo.toml
+        format: toml
+        fields:
+          - {name: title, label: Име на сайта}
+          - {name: baseURL, label: Основен адрес}
+          - {name: languageCode, label: Език}
+          - {name: paginate, label: Текстове на страница, widget: number, min: 1}
+          - name: params
+            label: Публикация
+            widget: object
+            fields:
+              - {name: subtitle, label: Подзаглавие под логото, required: false}
+              - {name: seoTitle, label: SEO заглавие}
+              - {name: description, label: Описание, widget: text}
+              - {name: favicon, label: Икона, widget: image, media_folder: /static/assets/images, public_folder: /assets/images}
+              - {name: socialImage, label: Изображение за споделяне, widget: object, fields: *image}
+              - name: author
+                label: Автор и издател
+                widget: object
+                fields:
+                  - {name: name, label: Име}
+                  - {name: alternateName, label: Други изписвания, widget: list}
+                  - {name: jobTitle, label: Професии, widget: list}
+                  - {name: sameAs, label: Профили, widget: list}
+                  - {name: url, label: Биография}
+                  - {name: id, label: Идентификатор на автора}
+                  - {name: type, widget: hidden, default: Person}
+              - name: signup
+                label: Абонамент
+                widget: object
+                fields:
+                  - {name: delayMinutes, label: Минути до поканата, widget: number, min: 1}
+                  - {name: subject, label: Тема на имейла}
+                  - {name: label, label: Текст над полето}

@@ -11,7 +11,7 @@ tags:
 - Гематрия
 - Чифровизация
 cover:
-  src: /assets/images/young_girl.png
+  src: young_girl.png
   alt: Младото-Момиче като компактно политическо устройство
 authors:
 - name: Тикун

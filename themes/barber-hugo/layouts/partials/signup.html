@@ -1,0 +1,18 @@
+{{ with site.Params.signup }}
+  <dialog id="signup" data-minutes="{{ .delayminutes }}" aria-labelledby="signup-title">
+    <form method="dialog"><button aria-label="Затвори">×</button></form>
+    <h2 id="signup-title">Бюлетин</h2>
+    <form name="newsletter" method="post" data-netlify="true" netlify-honeypot="trap">
+      <input type="hidden" name="subject" value="{{ .subject }}">
+      <input type="hidden" name="form-name" value="newsletter">
+      <label hidden>Оставете празно<input name="trap" tabindex="-1" autocomplete="off"></label>
+      <label for="email">{{ .label }}</label>
+      <div class="subscribe">
+        <input type="email" name="email" id="email" placeholder="email@example.com" autocomplete="email" required>
+        <button>Абонирай ме</button>
+      </div>
+    </form>
+  </dialog>
+  {{ $script := resources.Get "js/signup.js" | minify | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}

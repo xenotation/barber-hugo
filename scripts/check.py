@@ -56,6 +56,10 @@ def main():
     errors = set()
     pages = 0
     for p in root.rglob("*.html"):
+        if p == root / "admin/index.html":
+            if "noindex" not in p.read_text():
+                errors.add("CMS must be excluded from indexing")
+            continue
         doc = Document(p)
         if doc.redirect:
             continue

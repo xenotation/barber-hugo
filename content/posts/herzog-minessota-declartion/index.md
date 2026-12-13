@@ -8,7 +8,7 @@ excerpt: Представена преди диалог с критика Дей
 tags:
 - Хиперверия
 cover:
-  src: /assets/images/lessons-of-darkness.jpg
+  src: lessons-of-darkness.jpg
   alt: Дим и огън на хоризонта в „Уроци на мрака“
 authors:
 - name: Вернер Херцог

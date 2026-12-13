@@ -9,7 +9,7 @@ tags:
 - Анти-Цив
 - Акселерационизъм
 cover:
-  src: /assets/images/uncleted.jpeg
+  src: uncleted.jpeg
   alt: Тед Казински до дървена колиба
 authors:
 - name: Тед Казински

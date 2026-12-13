@@ -1,23 +1,11 @@
 <footer class="site-footer">
-  <div class="container">
-    {{ with site.Taxonomies.tags.Alphabetical }}
-      <nav class="topics" aria-label="Теми">
-        <h2>Теми</h2>
-        <ul>
-          {{ range . }}
-            <li><a href="{{ (partial "page-urls.html" .Page).link }}">{{ .Page.Title }}</a></li>
-          {{ end }}
-        </ul>
-      </nav>
+  <nav class="container" aria-label="Връзки">
+    <small>© {{ site.Title }} · <a href="{{ site.Params.author.url }}">{{ site.Params.author.name }}</a></small>
+    <a href="{{ "terms/" | relURL }}">Регистър на темите</a>
+    {{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+    {{ if site.Params.signup.netlify }}
+      <button data-signup aria-haspopup="dialog" aria-controls="signup">Бюлетин</button>
     {{ end }}
-    <div class="footer-links">
-      <small>© {{ site.Title }} · <a rel="author" href="{{ site.Params.author.url }}">Никола Стоянов</a></small>
-      <ul>
-        <li><a href="{{ "terms/" | relURL }}">Регистър на понятията</a></li>
-        {{ with site.Params.portfolio }}<li><a href="{{ . }}">Портфолио</a></li>{{ end }}
-        {{ with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">RSS</a></li>{{ end }}
-        {{ if partial "newsletter-enabled.html" . }}<li><button class="text-button" type="button" aria-haspopup="dialog" aria-controls="newsletter" data-newsletter-open hidden>Бюлетин</button></li>{{ end }}
-      </ul>
-    </div>
-  </div>
+  </nav>
 </footer>
+{{ if site.Params.signup.netlify }}{{ partial "signup.html" . }}{{ end }}

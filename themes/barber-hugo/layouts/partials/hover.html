@@ -1,0 +1,9 @@
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="ink">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" xChannelSelector="R" yChannelSelector="B">
+      <animate attributeName="scale" values=".4;2.8;.4" dur="2.6s" repeatCount="indefinite"
+               calcMode="spline" keyTimes="0;.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+    </feDisplacementMap>
+  </filter>
+</svg>

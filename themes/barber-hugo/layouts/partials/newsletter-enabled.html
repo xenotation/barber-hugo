@@ -1,5 +1,0 @@
-{{- $enabled := false -}}
-{{- with site.Params.newsletter -}}
-  {{- $enabled = and .enabled (or .netlify .action .mailbox) -}}
-{{- end -}}
-{{- return $enabled -}}

@@ -12,7 +12,7 @@ tags:
 - Лингвистика
 - Ксенофеминизъм
 cover:
-  src: /assets/images/xenoglasia.jpeg
+  src: xenoglasia.jpeg
   alt: Лице с отворена уста и бели очи
 authors:
 - name: Аньес Геро

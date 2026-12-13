@@ -13,7 +13,7 @@ tags:
 - Гематрия
 - Чифровизация
 cover:
-  src: /assets/images/unpublished_numogram.png
+  src: unpublished_numogram.png
   alt: Кабала 101
 authors:
 - name: Ник Ланд

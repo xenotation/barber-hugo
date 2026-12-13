@@ -1,26 +1,25 @@
 {{ define "main" }}
   {{ $credits := partial "credits.html" . }}
   <article class="post">
-    <header class="post-heading">
-      <h1>{{ .Title }}</h1>
-      {{ with $credits }}
-        <p class="post-byline">
-          {{ range $i, $author := .authors }}{{ if $i }} · {{ end }}{{ if $author.url }}<a href="{{ $author.url }}">{{ $author.name }}</a>{{ else }}{{ $author.name }}{{ end }}{{ end }}
-        </p>
-        {{ with .translator }}
-          <p class="translator">Превод от {{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</p>
-        {{ end }}
-      {{ end }}
-      {{ if not .Date.IsZero }}
-        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format "2 January 2006" .Date }}</time>
-      {{ end }}
-    </header>
     {{ with partial "cover-image.html" . }}
       <figure class="post-cover container">
         {{ partial "image.html" (dict "image" . "sizes" "(min-width: 82rem) 1240px, 94vw" "priority" true "class" "hero-image") }}
         {{ partial "image-caption.html" . }}
       </figure>
     {{ end }}
+    <header class="post-heading container">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+      <div class="byline">
+        <p>{{ range $i, $author := $credits.authors }}{{ if $i }} · {{ end }}{{ partial "credit-name.html" $author }}{{ end }}</p>
+        <div>
+          {{ with $credits.translator }}<p>Превод от {{ partial "credit-name.html" . }}</p>{{ end }}
+          {{ if not .Date.IsZero }}
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format "2 January 2006" .Date }}</time>
+          {{ end }}
+        </div>
+      </div>
+    </header>
     <div class="post-copy">
       <div class="reading-flow">
         {{ partial "reading.html" . }}

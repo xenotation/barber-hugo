@@ -7,6 +7,7 @@
           {{ partial "image.html" (dict "image" . "sizes" "(min-width: 82rem) 392px, (min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw" "priority" (eq $index 0) "class" "card-image") }}
         {{ end }}
         <h2>{{ $post.Title }}</h2>
+        {{ with $post.Params.subtitle }}<p class="card-subtitle">{{ . }}</p>{{ end }}
         {{ with partial "credits.html" $post }}<p class="card-byline">{{ .byline }}</p>{{ end }}
         {{ with or $post.Params.excerpt $post.Description }}<p class="card-excerpt">{{ . }}</p>{{ end }}
       </a>
