@@ -12,23 +12,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Prepare source and verified images in the build directory
+      - name: Prepare source and verified images
         run: |
-          echo '9dd4dd1326b6948f92ebff9ce04e1af5daa4f0b6ade3ec216b3d3efa3397d946  site-import.zip' | sha256sum -c -
-          unzip -q site-import.zip
-          sed -i '/^\.reading-flow :is(h2, h3, h4)/s/clear: both/clear: left/' themes/barber-hugo/assets/css/barber.css
-          python3 - <<'PY'
-          import json, hashlib, subprocess, concurrent.futures, pathlib, urllib.parse
-          def copy_image(row):
-              rev, path, digest = row
-              dest = pathlib.Path('assets') / path
-              dest.parent.mkdir(parents=True,exist_ok=True)
-              url = 'https://raw.githubusercontent.com/xenotation/newdegen/'+rev+'/'+urllib.parse.quote(path)
-              subprocess.run(['curl','-fsSL','--retry','4',url,'-o',str(dest)],check=True)
-              assert hashlib.sha256(dest.read_bytes()).hexdigest()==digest, path
-          with concurrent.futures.ThreadPoolExecutor(5) as pool:
-              list(pool.map(copy_image,json.load(open('images.json'))))
-          PY
+          echo '3e4336f92d54351c0f157a132f78cbe0b677b995586895a0973af2860b98cc48  barber-source.zip' | sha256sum -c -
+          python3 prepare.py
       - name: Build and verify
         env:
           HUGO_PARAMS_PRIMARYORIGIN: https://blog.newdegeneration.xyz/
@@ -39,6 +26,7 @@ jobs:
           tar -xzf hugo.tar.gz hugo
           python3 scripts/build.py --hugo "$PWD/hugo" --base-url https://xenotation.github.io/barber-hugo/
           python3 scripts/check.py --base-url https://xenotation.github.io/barber-hugo/
+          grep -q DefinedTermSet dist/terms/index.html
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: dist
