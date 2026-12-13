@@ -1,5 +1,6 @@
 {{- $img := .image -}}
 <img src="{{ $img.src }}" alt="{{ $img.alt | default "" }}"
+  {{- with $img.dzi }} data-dzi="{{ strings.TrimPrefix "/" . | relURL }}"{{ end }}
   {{- with .class }} class="{{ . }}"{{ end }}
   {{- with $img.width }} width="{{ . }}"{{ end }}
   {{- with $img.height }} height="{{ . }}"{{ end }}

@@ -1,6 +1,6 @@
 {{- $canonical := .Permalink -}}
 {{- $link := .RelPermalink -}}
-{{- if and (eq .Kind "page") (eq .Section "posts") (not .Params.keephtmlextension) -}}
+{{- if and .IsPage (in (slice "posts" "art") .Section) (not .Params.keephtmlextension) -}}
   {{- $canonical = strings.TrimSuffix ".html" $canonical -}}
   {{- if not hugo.IsServer -}}
     {{- $link = strings.TrimSuffix ".html" $link -}}

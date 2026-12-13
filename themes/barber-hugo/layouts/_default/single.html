@@ -1,6 +1,8 @@
 {{ define "main" }}
   {{ $credits := partial "credits.html" . }}
-  <article class="post">
+  {{ $art := eq .Section "art" }}
+  {{ if $art }}{{ partial "sections.html" . }}{{ end }}
+  <article class="post{{ if $art }} photo-post{{ end }}">
     {{ with partial "cover-image.html" . }}
       <figure class="post-cover container">
         {{ partial "image.html" (dict "image" . "sizes" "(min-width: 82rem) 1240px, 94vw" "priority" true "class" "hero-image") }}
@@ -22,6 +24,13 @@
     </header>
     <div class="post-copy">
       <div class="reading-flow">
+        {{ range .Params.gallery }}
+          {{ $image := partial "image-data.html" (dict "page" $ "spec" . "resize" true) }}
+          <figure class="body-image">
+            {{ partial "image.html" (dict "image" $image "sizes" "94vw") }}
+            {{ partial "image-caption.html" $image }}
+          </figure>
+        {{ end }}
         {{ partial "reading.html" . }}
         {{ with .Params.translation }}
           {{ if .url }}<p class="original-source"><a href="{{ .url }}"{{ with .language }} hreflang="{{ . }}"{{ end }}>Оригинал{{ with .title }} · {{ . }}{{ end }}</a></p>{{ end }}

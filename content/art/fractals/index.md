@@ -31,11 +31,11 @@ footnoteTitle: Дата Банка
 
 ![Фрактали /// Fractals](mNtDIh6.jpg)
 
-![](<linear snow snow1.jpg>)
+![Черни дъги сред преплетени сребристи линии](<linear snow snow1.jpg>)
 
-![](<linear snow snow2.jpg>)
+![Бледосини нишки и диагонална черна дъга](<linear snow snow2.jpg>)
 
-![](<linear snow snow3.jpg>)
+![Тъмни отсечки върху синкава мрежа от линии](<linear snow snow3.jpg>)
 
 | *000* |
 |:--:|
@@ -58,13 +58,13 @@ footnoteTitle: Дата Банка
 | *000* |
 
 | ![Фюрербунгерът раграбен от нацистите и германците](JLmmvaz.jpg) |
-![](flesh_interface1.jpg)
+![Две червени снопчета нишки на тъмен фон](flesh_interface1.jpg)
 
-![](flesh_interface2.jpg)
+![Червено разклонение под синкава дъга](flesh_interface2.jpg)
 
-![](flesh_interface3.jpg)
+![Медночервени нишки, пресичащи тъмна празнина](flesh_interface3.jpg)
 
-![](flesh_interface4.jpg)
+![Червени спирали сред тънки сини линии](flesh_interface4.jpg)
 
 | *000* |
 |:--:|

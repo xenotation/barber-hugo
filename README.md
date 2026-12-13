@@ -2,6 +2,15 @@
 
 [Preview](https://xenotation.github.io/barber-hugo/) · [Topic index](https://xenotation.github.io/barber-hugo/terms/) · [Layout test](https://xenotation.github.io/barber-hugo/layout-test/)
 
+## Local editing in VS Code on Windows
+
+Install [Git](https://git-scm.com/download/win). Download [Hugo Extended 0.128.2 for Windows x64](https://github.com/gohugoio/hugo/releases/download/v0.128.2/hugo_extended_0.128.2_windows-amd64.zip) and extract `hugo.exe` to `C:\Hugo`.
+
+1. In VS Code press **Ctrl+Shift+P**, run **Git: Clone** and paste `https://github.com/xenotation/barber-hugo.git`.
+2. Select a parent folder and open the cloned repository. If you already have this clone, use **Git: Pull** in it instead.
+3. In **Terminal → New Terminal** run `C:\Hugo\hugo.exe server` and open [localhost:1313](http://localhost:1313/).
+4. Save edits to refresh the browser. Use **Ctrl+C** in the terminal to stop the server. In Source Control, stage the intended files, commit and push to publish.
+
 ## Writing
 
 Edit `content/posts/<slug>/index.md` or use Decap at `/admin/`. Keep the existing URL when editing a published post. Drafts are excluded from the site and feed, but their Markdown is public on GitHub.
@@ -48,6 +57,40 @@ translation:
 
 Each topic has one `content/tags/<slug>/_index.md`. Keep existing topic keys and URLs. Edit the display title and description there. The index and sidebar update automatically.
 
+## Photo essays
+
+The art blog is off by default. In Decap go to **Настройки → Сайт и автор → Изключени раздели** and remove **Арт блог** to enable it. Add it back to disable the section. Under **Публикация**, **Покажи връзка към публикувания арт блог** hides or shows the navigation link independently.
+
+In `hugo.toml`, set `ignoreFiles = []` to enable the section or restore the original line to hide it. Set `showArtLink = false` to hide only its link. These switches control the built site. Files committed to the public repository, including static tiles and drafts, remain public.
+
+Create a series at `content/art/<slug>/index.md` or run `hugo new content art/example/index.md`. The two existing series are drafts. Preview drafts locally with `hugo server -D` after enabling the section. Set `draft: false` on individual posts when ready. Each series has a cover, optional ordered gallery and optional Markdown. Photographs in the text extend beyond the reading column.
+
+```yaml
+cover:
+  src: cover.jpg
+  alt: "Дървета, заснети от движещ се влак"
+  caption: "Велосиферо, 2018"
+  credit: "Никола Стоянов"
+gallery:
+  - src: detail.jpg
+    alt: "Детайл от серията"
+    caption: "Втори кадър"
+    dzi: /tiles/example/detail.dzi
+```
+
+Open an image to browse with the arrows or keyboard. Use + and − to zoom, drag to pan, 0 to reset and Escape to close. Captions and credits stay below the image. Ordinary photos need no extra setup.
+
+### Very large images
+
+Use a normal preview JPEG in the post folder. For a tiled cover or gallery image, create a Deep Zoom pyramid with [libvips](https://www.libvips.org/). For example, from the project root in PowerShell, with the original TIFF outside the repo, run
+
+```powershell
+New-Item -ItemType Directory -Force static/tiles/example
+vips dzsave ../original.tif static/tiles/example/detail --tile-size 256
+```
+
+Keep the generated `detail.dzi` and `detail_files/` together. Enter `/tiles/example/detail.dzi` in the photo's Deep Zoom field. A full HTTPS URL also works if the tile host allows cross-origin requests. [OpenSeadragon](https://github.com/openseadragon/openseadragon) loads from jsDelivr only when a tiled image opens. The preview remains usable if the viewer or descriptor fails to load.
+
 ## Build and preview
 
 Run `hugo server` for local editing. For deployment use Hugo Extended 0.128.2 and Python 3.
@@ -70,4 +113,4 @@ The Netlify signup opens after five visible minutes on one page, once per tab se
 
 ## Theme
 
-The templates and CSS live in `themes/barber-hugo/`. The wordmark is a scalable SVG. The image viewer uses [medium-zoom 1.1.0](https://github.com/francoischalifour/medium-zoom) with its MIT license included. Lora and Roboto are self-hosted with their OFL licenses.
+The templates and CSS live in `themes/barber-hugo/`. The wordmark is a scalable SVG. Lora and Roboto are self-hosted with their OFL licenses.

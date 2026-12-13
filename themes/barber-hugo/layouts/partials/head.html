@@ -22,7 +22,7 @@
   {{- $social = partial "image-data.html" (dict "page" $page "spec" .) -}}
 {{- end -}}
 {{- $language := partial "language.html" $page -}}
-{{- $pageType := cond (eq $page.Section "posts") "article" "website" -}}
+{{- $pageType := cond (and $page.IsPage (in (slice "posts" "art") $page.Section)) "article" "website" -}}
 {{ if and $pager (gt $pager.PageNumber 1) }}{{ $title = printf "%s · %d" $title $pager.PageNumber }}{{ end }}
 <title>{{ $title }}</title>
 {{ with $description }}<meta name="description" content="{{ . }}">{{ end }}
@@ -56,7 +56,7 @@
   <meta name="twitter:image" content="{{ .absolute }}">
   {{ with .alt }}<meta name="twitter:image:alt" content="{{ . }}">{{ end }}
 {{ end }}
-{{ if eq $page.Section "posts" }}
+{{ if and $page.IsPage (in (slice "posts" "art") $page.Section) }}
   {{ $credits := partial "credits.html" $page }}
   {{ with $credits.byline }}<meta name="author" content="{{ . }}">{{ end }}
   {{ with $credits.translator }}<meta name="translator" content="{{ .name }}">{{ end }}

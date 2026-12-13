@@ -1,10 +1,13 @@
 baseURL = "https://blog.newdegeneration.xyz/"
 title = "НОВА ДЕГЕНЕРАЦИЯ"
 theme = "barber-hugo"
+timeout = "5m"
 languageCode = "bg-BG"
 defaultContentLanguage = "bg"
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "section"]
+disableKinds = ["taxonomy"]
+# Set to [] to build the art blog.
+ignoreFiles = ['content[/\\]art[/\\]']
 paginate = 12
 paginatePath = "page"
 
@@ -32,6 +35,8 @@ footnote = true
 unsafe = false
 
 [params]
+showArtLink = true
+portfolioURL = "https://newdegeneration.xyz/"
 subtitle = ""
 seoTitle = "Блог за Окултура | НОВА ДЕГЕНЕРАЦИЯ"
 description = "„Нова дегенерация“ е блог на Никола Стоянов (Nikola Stoyanov) за изкуство, философия и окултура. Авторски текстове и преводи на български."
@@ -65,6 +70,6 @@ wrapStandAloneImageWithinParagraph = false
 # Publish post images via the image template, keeping extensionless URLs clear.
 [[cascade]]
   [cascade._target]
-    path = "/posts/**"
+    path = "/{posts,art}/**"
   [cascade._build]
     publishResources = false

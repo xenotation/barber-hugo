@@ -67,6 +67,14 @@ collections:
           - {name: alt, label: Описание на изображението}
           - {name: caption, label: Надпис, required: false}
           - {name: credit, label: Авторски кредит, required: false}
+          - {name: dzi, label: Deep Zoom, required: false, hint: "/tiles/series/photo.dzi"}
+      - name: gallery
+        label: Галерия
+        label_singular: Снимка
+        widget: list
+        required: false
+        summary: "{{fields.src}}"
+        fields: *image
       - name: authors
         label: Автори
         widget: list
@@ -102,6 +110,7 @@ collections:
               - {name: sameAs, label: Свързани профили, widget: list, required: false}
       - name: body
         label: Текст · Markdown
+        required: false
         widget: text
         hint: 'Странична бележка {{< sidenote >}}Текст{{< /sidenote >}} · Под линия [^1] и [^1]: Текст · Изображение ![Описание](photo.jpg)'
       - {name: footnoteTitle, label: Заглавие на бележките, required: false}
@@ -121,8 +130,10 @@ collections:
       - {name: keepHtmlExtension, label: Запази .html в адреса, widget: boolean, required: false}
 
   - name: art
-    label: Арт архив
-    folder: content/posts/art
+    label: Арт блог
+    label_singular: Фотосерия
+    create: true
+    folder: content/art
     path: "{{slug}}/index"
     media_folder: ""
     public_folder: ""
@@ -140,6 +151,12 @@ collections:
           - {name: description, label: Въведение, widget: text}
           - {name: type, widget: hidden, default: glossary}
           - {name: url, widget: hidden, default: /terms/}
+      - name: artIndex
+        label: Заглавие на арт блога
+        file: content/art/_index.md
+        fields:
+          - {name: title, label: Заглавие}
+          - {name: description, label: Описание, widget: text}
       - name: site
         label: Сайт и автор
         file: hugo.toml
@@ -149,10 +166,20 @@ collections:
           - {name: baseURL, label: Основен адрес}
           - {name: languageCode, label: Език}
           - {name: paginate, label: Текстове на страница, widget: number, min: 1}
+          - name: ignoreFiles
+            label: Изключени раздели
+            widget: select
+            multiple: true
+            required: false
+            options:
+              - {label: Арт блог, value: 'content[/\\]art[/\\]'}
+            hint: "Премахни Арт блог от списъка, за да го публикуваш. Черновите остават скрити."
           - name: params
             label: Публикация
             widget: object
             fields:
+              - {name: showArtLink, label: Покажи връзка към публикувания арт блог, widget: boolean, required: false}
+              - {name: portfolioURL, label: Адрес на портфолиото}
               - {name: subtitle, label: Подзаглавие под логото, required: false}
               - {name: seoTitle, label: SEO заглавие}
               - {name: description, label: Описание, widget: text}

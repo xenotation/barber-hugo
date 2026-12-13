@@ -8,6 +8,9 @@
         {{ with .Description }}<p>{{ . }}</p>{{ end }}
       {{ end }}
     </header>
-    {{ partial "post-list.html" .Paginator }}
+    <div class="archive-grid">
+      {{ partial "sections.html" . }}
+      {{ partial "post-list.html" .Paginator }}
+    </div>
   </div>
 {{ end }}

@@ -1,15 +1,20 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 {{- range .Site.Pages }}
-  {{- if and (partial "indexable.html" .) (or .IsHome .IsPage (eq .Kind "term")) -}}
+  {{- if and (partial "indexable.html" .) (or .IsHome .IsPage .IsSection (eq .Kind "term")) -}}
     {{- $url := (partial "page-urls.html" .).canonical -}}
     {{- if or (not .Params.canonical) (eq .Params.canonical $url) }}
       <url>
         <loc>{{ $url }}</loc>
         {{- if not .Lastmod.IsZero }}<lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</lastmod>{{ end }}
+        {{- $page := . }}
         {{- $content := .Content -}}
         {{- $images := .Store.Get "barber-body-images" | default slice -}}
         {{- with partial "cover-image.html" . -}}{{- $images = $images | append .absolute -}}{{- end -}}
+        {{- range .Params.gallery }}
+          {{- $image := partial "image-data.html" (dict "page" $page "spec" .) }}
+          {{- $images = $images | append $image.absolute }}
+        {{- end }}
         {{- range uniq $images }}
           <image:image><image:loc>{{ . }}</image:loc></image:image>
         {{- end }}

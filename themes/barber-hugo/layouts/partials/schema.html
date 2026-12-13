@@ -13,7 +13,7 @@
     {{- $terms = $terms | append (dict "@type" "DefinedTerm" "@id" $termURL "url" $termURL "name" .Title "description" .Description "inDefinedTermSet" (dict "@id" $.canonical)) -}}
   {{- end -}}
   {{- $schema = merge $schema (dict "@type" "DefinedTermSet" "@id" .canonical "name" $page.Title "publisher" $publisher "hasDefinedTerm" $terms "isPartOf" (dict "@id" $siteID)) -}}
-{{- else if eq $page.Section "posts" -}}
+{{- else if and $page.IsPage (in (slice "posts" "art") $page.Section) -}}
   {{- $schema = merge $schema (dict "@type" "BlogPosting" "@id" (printf "%s#post" .canonical) "headline" $page.Title "mainEntityOfPage" (dict "@type" "WebPage" "@id" .canonical) "isPartOf" (dict "@id" $blogID) "publisher" $publisher) -}}
   {{- with $page.Params.subtitle }}{{ $schema = merge $schema (dict "alternativeHeadline" .) }}{{ end -}}
   {{- $credits := partial "credits.html" $page -}}

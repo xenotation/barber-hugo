@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <div class="container archive-grid">
+    <h1 class="visually-hidden">{{ .Title }}</h1>
+    {{ partial "sections.html" . }}
+    {{ if .RegularPages }}
+      {{ partial "post-list.html" .Paginator }}
+    {{ else }}
+      <header class="archive-heading"><p>{{ .Description }}</p></header>
+    {{ end }}
+  </div>
+{{ end }}

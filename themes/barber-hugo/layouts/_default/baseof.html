@@ -1,7 +1,7 @@
 {{- $pager := false -}}
 {{- if .IsHome -}}
   {{- $pager = .Paginate (partial "chronological.html" (where site.RegularPages "Section" "posts")) -}}
-{{- else if eq .Kind "term" -}}
+{{- else if or .IsSection (eq .Kind "term") -}}
   {{- $pager = .Paginate (partial "chronological.html" .RegularPages) -}}
 {{- end -}}
 <!doctype html>
@@ -12,10 +12,8 @@
   {{ partial "head.html" (dict "page" . "pager" $pager) }}
   {{ $css := resources.Concat "css/theme.css" (slice (resources.Get "css/fonts.css") (resources.Get "css/barber.css")) | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-  {{ if eq .Section "posts" }}
-    {{ $zoom := resources.Get "vendor/medium-zoom.js" | minify | fingerprint }}
+  {{ if and .IsPage (in (slice "posts" "art") .Section) }}
     {{ $lightbox := resources.Get "js/lightbox.js" | minify | fingerprint }}
-    <script defer src="{{ $zoom.RelPermalink }}"></script>
     <script defer src="{{ $lightbox.RelPermalink }}"></script>
   {{ else if or $pager (eq .Type "experiment") }}
     {{ $grid := resources.Get "js/masonry.js" | minify | fingerprint }}
@@ -35,5 +33,6 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  {{ if and .IsPage (in (slice "posts" "art") .Section) }}{{ partial "viewer.html" . }}{{ end }}
 </body>
 </html>

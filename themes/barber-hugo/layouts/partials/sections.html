@@ -1,0 +1,10 @@
+{{ $art := eq .Section "art" }}
+<nav class="sections" aria-label="Раздели">
+  <a href="{{ site.Params.portfoliourl }}">Портфолио</a>
+  <a href="{{ site.Home.RelPermalink }}"{{ if not $art }} aria-current="true"{{ end }}>Блог</a>
+  {{ if site.Params.showartlink }}
+    {{ with site.GetPage "/art" }}
+      <a href="{{ .RelPermalink }}"{{ if $art }} aria-current="true"{{ end }}>{{ .Title }}</a>
+    {{ end }}
+  {{ end }}
+</nav>
